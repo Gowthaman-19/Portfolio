@@ -26,10 +26,11 @@ async function testConnection() {
         connection.release();
 
     } catch (error) {
-        console.error("Database Connection Failed!");
-        console.error(error.message);
-        throw error;
-    }
+  console.error("Database Connection Failed!");
+  console.error("Error Code:", error.code);
+  console.error("Error Message:", error.message);
+  throw error;
+}x
 }
 
 module.exports = { pool, testConnection };
