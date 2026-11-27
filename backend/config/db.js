@@ -3,34 +3,38 @@ const mysql = require("mysql2/promise");
 require("dotenv").config();
 
 const pool = mysql.createPool({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT || 3306),
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT || 3306),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
 });
 
 async function testConnection() {
-    try {
-        const connection = await pool.getConnection();
+  try {
+    console.log("Checking database configuration...");
+    console.log("DB_HOST exists:", Boolean(process.env.DB_HOST));
+    console.log("DB_PORT exists:", Boolean(process.env.DB_PORT));
+    console.log("DB_USER exists:", Boolean(process.env.DB_USER));
+    console.log("DB_PASSWORD exists:", Boolean(process.env.DB_PASSWORD));
+    console.log("DB_NAME exists:", Boolean(process.env.DB_NAME));
 
-        console.log("================================");
-        console.log("XAMPP MYSQL CONNECTED SUCCESSFULLY!");
-        console.log("Database: portfolio_db");
-        console.log("================================");
+    const connection = await pool.getConnection();
 
-        connection.release();
+    console.log("================================");
+    console.log("RAILWAY MYSQL CONNECTED SUCCESSFULLY!");
+    console.log("================================");
 
-    } catch (error) {
-  console.error("Database Connection Failed!");
-  console.error("Error Code:", error.code);
-  console.error("Error Message:", error.message);
-  throw error;
-}x
+    connection.release();
+  } catch (error) {
+    console.error("Database Connection Failed!");
+    console.error("Error Code:", error.code);
+    console.error("Error Message:", error.message);
+    throw error;
+  }
 }
 
 module.exports = { pool, testConnection };
